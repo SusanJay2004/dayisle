@@ -144,6 +144,7 @@ export type TaskInput = { plan?: Day | null; area?: string | null; task?: Task; 
 export type Notice = { text: string; action?: string; run?: () => void };
 export type PwaInfo = {
   state: "checking" | "available" | "unavailable" | "dev";
+  build?: string;
   update?: boolean;
   check?: () => void;
   checked?: number;

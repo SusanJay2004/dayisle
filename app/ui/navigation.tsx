@@ -26,8 +26,14 @@ export function usePwa(blocked: boolean) {
   const [info, set] = useState<PwaInfo>({ state: "checking", standalone: false });
   const [next, setNext] = useState("");
   useEffect(() => {
-    const patch = (arg: Partial<PwaInfo>) => set((old) => ({ ...old, ...arg }));
+    const lifetime = new AbortController();
+    const { signal } = lifetime;
+    const patch = (arg: Partial<PwaInfo>) => {
+      if (!signal.aborted) set((old) => ({ ...old, ...arg }));
+    };
+    const build = document.querySelector<HTMLMetaElement>('meta[name="dayisle-build"]')?.content;
     patch({
+      build,
       standalone:
         matchMedia("(display-mode: standalone)").matches ||
         !!(navigator as Navigator & { standalone?: boolean }).standalone,
@@ -41,13 +47,14 @@ export function usePwa(blocked: boolean) {
         },
       });
     };
-    window.addEventListener("beforeinstallprompt", install);
+    window.addEventListener("beforeinstallprompt", install, { signal });
     const sw = navigator.serviceWorker;
-    const build = document.querySelector<HTMLMetaElement>('meta[name="dayisle-build"]')?.content;
     let registration: ServiceWorkerRegistration | undefined;
+    let timer: number | undefined;
     let pending = false;
+    let queued = false;
     const version = () => {
-      if (!sw?.controller) return;
+      if (signal.aborted || !sw?.controller) return;
       patch({ state: "available" });
       sw.controller.postMessage("VERSION");
     };
@@ -57,56 +64,71 @@ export function usePwa(blocked: boolean) {
       if (typeof version === "string" && /^[a-f0-9]{16}$/.test(version))
         setNext(version === build ? "" : version);
     };
-    const check = () => {
-      if (!registration || document.hidden || !navigator.onLine || pending) return;
+    const watch = () => {
+      const worker = registration?.installing;
+      if (!worker) return;
+      const changed = () => {
+        if (worker.state !== "activated" && worker.state !== "redundant") return;
+        worker.removeEventListener("statechange", changed);
+        if (worker.state === "activated") version();
+        else if (!sw.controller) patch({ state: "unavailable" });
+      };
+      worker.addEventListener("statechange", changed, { signal });
+    };
+    const run = async () => {
+      timer = undefined;
+      if (signal.aborted || document.hidden || !navigator.onLine) return;
       pending = true;
-      version();
-      registration.waiting?.postMessage("UPDATE");
-      void registration
-        .update()
-        .then(() => patch({ checked: Date.now() }))
-        .catch(() => {})
-        .finally(() => {
-          pending = false;
-        });
+      try {
+        version();
+        // Registration can fail on first launch, or lose its only worker
+        // when the initial download is interrupted. Retry on the next check.
+        if (!registration || !(registration.active || registration.waiting || registration.installing)) {
+          registration?.removeEventListener("updatefound", watch);
+          const reg = await sw.register("/sw.js", { scope: "/", updateViaCache: "none" });
+          if (signal.aborted) return;
+          registration = reg;
+          reg.addEventListener("updatefound", watch, { signal });
+          watch();
+        }
+        if (registration.waiting) registration.waiting.postMessage("UPDATE");
+        else if (!registration.installing) await registration.update();
+        patch({ checked: Date.now() });
+      } catch {
+        if (!sw.controller) patch({ state: "unavailable" });
+      } finally {
+        pending = false;
+        if (queued) {
+          queued = false;
+          check();
+        }
+      }
+    };
+    const check = () => {
+      if (signal.aborted || document.hidden || !navigator.onLine || timer !== undefined) return;
+      // A single resume can fire several events. Keep one trailing check
+      // if connectivity returns while an earlier network call is pending.
+      if (pending) queued = true;
+      else timer = window.setTimeout(run, 250);
     };
     if (!sw) patch({ state: "unavailable" });
     else if (!import.meta.env.PROD) patch({ state: "dev" });
     else {
-      sw.addEventListener("message", receive);
-      sw.addEventListener("controllerchange", version);
+      sw.addEventListener("message", receive, { signal });
+      sw.addEventListener("controllerchange", version, { signal });
+      patch({ check });
       version();
-      void sw
-        .register("/sw.js", { scope: "/", updateViaCache: "none" })
-        .then((reg) => {
-          registration = reg;
-          patch({ check });
-          check();
-          const watch = () => {
-            const w = reg.installing;
-            w?.addEventListener("statechange", () => {
-              if (w.state === "redundant" && !sw.controller) patch({ state: "unavailable" });
-              if (w.state === "activated") version();
-            });
-          };
-          watch();
-          reg.addEventListener("updatefound", watch);
-          void sw.ready.then(version);
-        })
-        .catch(() => {
-          if (!sw.controller) patch({ state: "unavailable" });
-        });
-      document.addEventListener("visibilitychange", check);
-      window.addEventListener("pageshow", check);
-      window.addEventListener("online", check);
+      void sw.ready.then(version);
+      if (!navigator.onLine && !sw.controller) patch({ state: "unavailable" });
+      check();
+      document.addEventListener("visibilitychange", check, { signal });
+      window.addEventListener("pageshow", check, { signal });
+      window.addEventListener("online", check, { signal });
+      window.addEventListener("focus", check, { signal });
     }
     return () => {
-      window.removeEventListener("beforeinstallprompt", install);
-      sw?.removeEventListener("message", receive);
-      sw?.removeEventListener("controllerchange", version);
-      document.removeEventListener("visibilitychange", check);
-      window.removeEventListener("pageshow", check);
-      window.removeEventListener("online", check);
+      lifetime.abort();
+      window.clearTimeout(timer);
     };
   }, []);
   useEffect(() => {

@@ -518,6 +518,7 @@ export function SettingsSheet() {
           日屿 Dayisle 2.0 · 上海时间 UTC+8
           <br />
           {pwa.update ? "新版就绪，将在关闭面板后更新" : "打开时自动检查更新"}
+          {pwa.build && !pwa.update && " · 版本 " + pwa.build.slice(0, 8)}
         </p>
       </div>
     </Sheet>
