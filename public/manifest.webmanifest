@@ -1,0 +1,47 @@
+{
+  "name": "日屿 · 每日计划",
+  "short_name": "日屿",
+  "description": "每日计划、日历、专注和回顾",
+  "lang": "zh-CN",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8fc",
+  "theme_color": "#f5f8fc",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "新建任务",
+      "url": "/?new=1"
+    },
+    {
+      "name": "收集箱",
+      "url": "/?view=inbox"
+    },
+    {
+      "name": "开始专注",
+      "url": "/?view=focus"
+    }
+  ]
+}

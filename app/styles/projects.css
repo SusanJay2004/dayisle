@@ -1,0 +1,251 @@
+.install-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.install-qr p {
+  font-size: 0.86rem;
+  color: var(--gray);
+}
+.install-qr img {
+  border-radius: 12px;
+}
+.template-row {
+  gap: 6px;
+}
+.template-row .chip {
+  font-size: 0.825rem;
+  padding-inline: 10px;
+}
+.backplan .form-stack,
+.report .form-stack {
+  gap: 17px;
+}
+.backplan .title-input {
+  font-size: 1.12rem;
+}
+.back-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 8px;
+}
+.back-dates label {
+  display: block;
+  color: var(--gray);
+  min-width: 0;
+  font-size: 0.855rem;
+}
+.back-dates input,
+.stage input {
+  display: block;
+  color: var(--ink);
+  background: var(--soft);
+  font-size: 1rem;
+  padding: 8px;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  -webkit-appearance: none;
+}
+.back-dates input {
+  margin-top: 6px;
+  text-align: center;
+}
+.back-dates input::-webkit-date-and-time-value {
+  text-align: center;
+  margin: 0;
+}
+.plan-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--copy);
+}
+.stages {
+  margin: 6px 0 10px;
+}
+.stage {
+  min-height: 59px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 77px minmax(0, 1fr) 54px 31px;
+  column-gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.stage-date {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--blue-text);
+  font-weight: 550;
+}
+.stage-date small {
+  display: block;
+  font-size: 0.775rem;
+  color: var(--gray);
+  margin-top: 3px;
+  font-weight: 450;
+}
+.stage input {
+  height: 39px;
+  padding: 6px 8px;
+}
+.stage input[type="number"] {
+  text-align: center;
+  padding: 6px 3px;
+}
+.stage .icon-btn {
+  width: 31px;
+}
+.stage > input:not(:focus):not([type="number"]) {
+  background: none;
+  text-overflow: ellipsis;
+}
+.backplan .notice-box {
+  padding: 13px 15px;
+}
+.backplan .notice-box h3 {
+  font-size: 0.9rem;
+}
+.backplan .notice-box p {
+  font-size: 0.83rem;
+}
+.recap-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 15px;
+  gap: 20px;
+}
+.report .select-wrap {
+  max-width: 65%;
+}
+.report-text {
+  line-height: 1.75;
+}
+.carried-link {
+  width: 100%;
+  min-height: 41px;
+  font-size: 0.855rem;
+  color: var(--gray);
+  margin: -5px 0 11px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--blue-pale);
+}
+.carried-link b,
+.carried-link svg {
+  color: var(--blue-text);
+  font-weight: 570;
+}
+.carried-row {
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.carried-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+.carried-row h3 {
+  font-size: 1rem;
+  font-weight: 570;
+}
+.carried-meta {
+  margin: 5px 0 11px;
+  color: var(--gray);
+  font-size: 0.82rem;
+  gap: 5px 14px;
+}
+.carried-row .chip {
+  min-height: 38px;
+  padding-inline: 13px;
+}
+.carried-row .danger {
+  margin-top: 7px;
+}
+@media (max-width: 380px) {
+  .carried-row .chip {
+    font-size: 0.84rem;
+    padding-inline: 9px;
+  }
+  .carried-row > .row {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .install-qr {
+    display: none;
+  }
+  .quick-add-row {
+    gap: clamp(11px, 4vw, 26px);
+  }
+  .quick-add-row .quick-add {
+    gap: 4px;
+    font-size: 0.84rem;
+  }
+  .back-dates {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 11px;
+  }
+  .back-dates label:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .back-dates input {
+    padding: 5px;
+    height: 41px;
+  }
+  .back-dates label:last-child input {
+    margin: 0;
+    width: calc(50% - 4px);
+  }
+  .stage {
+    grid-template-columns: 66px minmax(0, 1fr) 48px 29px;
+    column-gap: 4px;
+  }
+  .stage input {
+    padding: 6px 2px;
+  }
+  .stage-date {
+    font-size: 0.81rem;
+  }
+  .template-row .chip {
+    font-size: 0.8rem;
+    padding-inline: 9px;
+  }
+  .backplan .btn.primary {
+    padding-inline: 13px;
+    font-size: 0.89rem;
+  }
+  .backplan .sheet-foot .hint {
+    font-size: 0.79rem;
+  }
+  .report .sheet-foot .btn {
+    padding-inline: 14px;
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 365px) {
+  .quick-add-row {
+    gap: 13px;
+  }
+  .quick-add-row .quick-add {
+    font-size: 0.8rem;
+  }
+  .quick-add-row .quick-add svg {
+    width: 15px;
+  }
+  .plan-toggles {
+    font-size: 0.81rem;
+  }
+  .plan-toggles .row {
+    gap: 5px;
+  }
+}

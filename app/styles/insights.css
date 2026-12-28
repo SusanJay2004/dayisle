@@ -1,0 +1,445 @@
+.focus-panel {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  min-height: 640px;
+}
+.focus-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 230px;
+  z-index: -1;
+  background-size: cover;
+  background-position: 72% center;
+  opacity: 0.86;
+}
+.focus-sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, var(--surface) 100%);
+}
+.timer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 35px 24px;
+}
+.timer-content .segment,
+.focus-state {
+  background: color-mix(in srgb, var(--surface) 83%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.timer-content .segment button {
+  padding-inline: 22px;
+}
+.focus-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  border-radius: 14px;
+  color: var(--blue-text);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 6px 19px;
+}
+.focus-state span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.timer-content .ring {
+  margin: 12px 0 4px;
+  border-radius: 50%;
+  box-shadow:
+    0 8px 40px rgba(55, 99, 159, 0.12),
+    0 0 0 15px color-mix(in srgb, var(--surface) 45%, transparent);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+.timer-content .ring-track {
+  stroke: var(--blue-pale);
+}
+.timer-content .ring-fill {
+  stroke: var(--blue);
+}
+.time-digits {
+  font-size: 3.45rem;
+  letter-spacing: -0.055em;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.time-digits svg {
+  color: var(--positive);
+}
+.timer-content .ring small {
+  color: var(--gray);
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+}
+.choose-focus {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--soft);
+  color: var(--copy);
+  padding: 9px 13px;
+  border-radius: 13px;
+  font-size: 0.94rem;
+  min-height: 40px;
+}
+.choose-focus > span:not(.area-icon) {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.choose-focus > svg:first-child {
+  color: var(--blue-text);
+}
+.active-task {
+  text-align: center;
+  font-size: 1.07rem;
+}
+.focus-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 14px;
+  max-width: 100%;
+  width: 328px;
+  color: var(--blue-text);
+  background: var(--blue-pale);
+}
+.focus-tip span {
+  display: grid;
+  gap: 3px;
+}
+.focus-tip b {
+  font-size: 0.94rem;
+  font-weight: 580;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.focus-step {
+  color: var(--gray);
+  font-size: 0.9rem;
+  max-width: 95%;
+  text-align: center;
+}
+.timer-content .presets {
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.presets .chip {
+  min-height: 36px;
+}
+.presets input {
+  width: 75px;
+  min-height: 36px;
+  padding: 5px 10px;
+  text-align: center;
+}
+.focus-actions {
+  justify-content: center;
+  gap: 13px;
+}
+.focus-actions .btn {
+  min-width: 110px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.focus-actions .btn.big {
+  min-width: 184px;
+}
+.keep-awake {
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+.keep-awake[aria-pressed="true"] {
+  color: var(--blue-text);
+}
+.timer-content .hint {
+  font-size: 0.8125rem;
+  text-align: center;
+  margin-top: -7px;
+}
+.focus-stat {
+  margin: 21px 0 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+.focus-stat b {
+  font-size: 2.08rem;
+  font-weight: 650;
+  color: var(--blue-text);
+}
+.focus-stat span {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-left: auto;
+}
+.log-list b {
+  font-weight: 510;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+.log-list .grow {
+  font-size: 0.91rem;
+}
+.mini-clock {
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  bottom: calc(var(--safe) + 20px);
+  right: var(--gutter);
+  background: var(--blue);
+  color: white;
+  max-width: calc(100% - 34px);
+  padding: 5px 9px 5px 16px;
+  border-radius: 17px;
+  box-shadow: 0 6px 26px #1646913b;
+}
+.mini-clock-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  min-height: 38px;
+  flex: 1;
+  overflow: hidden;
+}
+.mini-clock-info b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mini-clock-info span {
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+.mini-clock .icon-btn,
+.mini-clock .icon-btn:hover {
+  background: #ffffff26;
+  color: white;
+  width: 33px;
+  height: 33px;
+  border-radius: 11px;
+}
+.review-header {
+  margin-inline: -5px;
+}
+.range-title {
+  font-size: 1.03rem;
+  letter-spacing: -0.025em;
+  font-weight: 610;
+}
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 24px 0;
+}
+.review-stats > button,
+.review-stats > div {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 9px;
+  background: var(--soft);
+  border-radius: 15px;
+  padding: 16px;
+}
+.review-stats > button[aria-pressed="true"] {
+  background: var(--blue-pale);
+  color: var(--blue-text);
+}
+.review-stats span {
+  font-size: 0.865rem;
+  color: var(--gray);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.review-stats [aria-pressed="true"] span {
+  color: var(--blue-text);
+}
+.review-stats b {
+  font-size: 1.65rem;
+  letter-spacing: -0.04em;
+}
+.review-stats b small {
+  font-size: 0.83rem;
+  font-weight: 470;
+}
+.chart-label {
+  margin-top: 26px;
+}
+.chart-label small {
+  color: var(--gray);
+}
+.chart {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 186px;
+  margin-top: 20px;
+}
+.chart button {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  text-align: center;
+  align-items: center;
+  color: var(--gray);
+  font-size: 0.82rem;
+}
+.bar-box {
+  display: flex;
+  height: 145px;
+  width: 100%;
+  align-items: end;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 34px,
+    var(--line) 34px,
+    var(--line) 35px
+  );
+  border-bottom: 1px solid var(--line);
+}
+.bar-box i {
+  position: relative;
+  width: 56%;
+  max-width: 45px;
+  border-radius: 7px 7px 2px 2px;
+  background: color-mix(in srgb, var(--blue) 37%, var(--surface));
+  transition: height 0.24s;
+}
+.bar-box b {
+  position: absolute;
+  color: var(--copy);
+  bottom: calc(100% + 4px);
+  font-size: 0.82rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+}
+.chart button.active .bar-box i,
+.chart button:hover .bar-box i {
+  background: var(--blue);
+}
+.chart.month {
+  padding: 0;
+  gap: 2px;
+}
+.chart.month .bar-box i {
+  width: 85%;
+}
+.chart.month button span:last-child {
+  white-space: nowrap;
+  overflow: visible;
+}
+.chart button.active,
+.chart button.active b {
+  font-weight: 600;
+  color: var(--blue-text);
+}
+.goto-day {
+  margin: 5px auto;
+}
+.distribution,
+.journal-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.distribution .row,
+.journal-list button {
+  font-size: 0.9rem;
+  color: var(--copy);
+}
+.distribution b {
+  font-size: 0.85rem;
+}
+.track {
+  height: 7px;
+  border-radius: 16px;
+  background: var(--soft);
+  overflow: hidden;
+  margin-top: 10px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.journal-list button {
+  text-align: left;
+}
+.journal-list button > span {
+  color: var(--gray);
+  font-size: 0.84rem;
+}
+.journal-list button > span svg {
+  color: var(--blue-text);
+}
+.journal-list p {
+  margin-top: 6px;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+.mood-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+.mood-row button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 13px 3px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  color: var(--gray);
+  min-height: 72px;
+}
+.mood-row button[aria-pressed="true"] {
+  color: var(--blue-text);
+  background: var(--blue-pale);
+}

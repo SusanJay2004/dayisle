@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN" data-preview="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>打开日屿 · iPhone 安装指南</title>
+    <link rel="icon" href="../public/favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --sky: #d8eeff;
+        --sea: #edf8ff;
+        --ink: #132f50;
+        --copy: #445e78;
+        --accent: #1e63e7;
+        --paper: #ffffffed;
+        --line: #d5e4f3;
+        --soft: #edf5ff;
+        --image: url(../public/island.webp);
+      }
+      :root[data-preview="sunset"] {
+        --sky: #fee7d7;
+        --sea: #fff4ed;
+        --ink: #45283c;
+        --copy: #715360;
+        --accent: #b54931;
+        --line: #f0ddd6;
+        --soft: #ffefe7;
+        --image: url(../public/dusk.webp);
+      }
+      :root[data-preview="night"] {
+        --sky: #0b2244;
+        --sea: #0c182a;
+        --ink: #f0f6ff;
+        --copy: #b8cce6;
+        --accent: #245dca;
+        --paper: #16263df5;
+        --line: #2b405c;
+        --soft: #203c5f;
+        --image: url(../public/night.webp);
+        color-scheme: dark;
+      }
+      html {
+        min-height: 100%;
+        background: linear-gradient(158deg, var(--sea), var(--sky));
+        transition: background 0.25s;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          16px/1.6 -apple-system,
+          "PingFang SC",
+          "Microsoft YaHei UI",
+          "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #528df1;
+        outline-offset: 4px;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      header,
+      main,
+      footer {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      header,
+      footer,
+      nav,
+      .brand,
+      .go,
+      .switch {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        padding: 30px 0;
+        justify-content: space-between;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 720;
+      }
+      .brand small {
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        font-weight: 500;
+        color: var(--copy);
+      }
+      .brand img {
+        width: 42px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px #3175c629;
+      }
+      nav {
+        gap: 26px;
+        font-size: 14px;
+        font-weight: 560;
+        color: var(--copy);
+      }
+      nav a:hover,
+      footer a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .board {
+        background: var(--paper);
+        display: grid;
+        grid-template-columns: 58% 42%;
+        overflow: hidden;
+        border-radius: 32px;
+        box-shadow: 0 20px 70px #123f7420;
+      }
+      .steps {
+        padding: clamp(36px, 4.7vw, 64px);
+        align-self: center;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 530;
+        color: var(--copy);
+      }
+      .intro::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: #15b18c;
+        border-radius: 100%;
+      }
+      h1 {
+        font-size: clamp(31px, 3.3vw, 46px);
+        line-height: 1.3;
+        letter-spacing: -0.05em;
+        margin: 15px 0;
+      }
+      .sub,
+      .step small {
+        color: var(--copy);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .qr {
+        width: 155px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        flex: none;
+      }
+      .go {
+        width: max-content;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 650;
+        gap: 24px;
+        box-shadow: 0 6px 18px #155aba21;
+        transition: transform 0.15s;
+      }
+      .go:hover {
+        transform: translateY(-2px);
+      }
+      .go svg {
+        height: 19px;
+        width: 19px;
+      }
+      .open p {
+        margin: 0 0 13px;
+        color: var(--copy);
+        font-size: 14px;
+      }
+      .step {
+        display: flex;
+        gap: 14px;
+        margin-top: 21px;
+      }
+      .step i {
+        font: 680 14px/30px system-ui;
+        background: var(--soft);
+        border-radius: 10px;
+        min-width: 30px;
+        text-align: center;
+        height: 30px;
+      }
+      .step h2 {
+        font-size: 16px;
+        font-weight: 650;
+        margin: 2px 0 3px;
+      }
+      .step small {
+        display: block;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .scene {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--sky);
+        padding: 36px 20px 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .scene::before {
+        inset: 0;
+        position: absolute;
+        content: "";
+        background: var(--image) 74% 50% / cover;
+        opacity: 0.77;
+        z-index: -2;
+      }
+      .scene::after {
+        inset: 0;
+        position: absolute;
+        content: "";
+        background: linear-gradient(0deg, var(--sea), transparent 55%);
+        z-index: -1;
+      }
+      .phone {
+        width: min(82%, 277px);
+        border: 7px solid #152943;
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 40px #0e3b6455,
+          0 0 0 2px #ffffff7a;
+      }
+      .phone img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 393/852;
+      }
+      .switch {
+        gap: 4px;
+        padding: 5px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        margin-top: 26px;
+      }
+      .switch button {
+        font-size: 14px;
+        border: 0;
+        padding: 7px 19px;
+        border-radius: 10px;
+        background: none;
+        font-weight: 560;
+      }
+      .switch button[aria-pressed="true"] {
+        background: var(--accent);
+        color: white;
+      }
+      .scene figcaption {
+        font-size: 12px;
+        color: var(--copy);
+        margin-top: 10px;
+      }
+      footer {
+        justify-content: space-between;
+        color: var(--copy);
+        font-size: 13px;
+        padding: 24px 0 32px;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      footer div {
+        display: flex;
+        gap: 20px;
+      }
+      @media (max-width: 910px) {
+        .steps {
+          padding: 34px 28px;
+        }
+        .qr {
+          width: 131px;
+        }
+        .top {
+          gap: 17px;
+        }
+        .go {
+          font-size: 14px;
+          gap: 10px;
+        }
+        .phone {
+          width: 91%;
+        }
+        .switch button {
+          padding: 6px 14px;
+        }
+      }
+      @media (max-width: 720px) {
+        header,
+        main,
+        footer {
+          width: min(92%, 520px);
+        }
+        header {
+          padding: 22px 0;
+        }
+        .brand small {
+          display: none;
+        }
+        .board {
+          grid-template-columns: 1fr;
+          border-radius: 24px;
+        }
+        .steps {
+          padding: 28px 24px;
+        }
+        .intro {
+          font-size: 13px;
+        }
+        .sub {
+          font-size: 14px;
+        }
+        .qr {
+          display: none;
+        }
+        .top {
+          padding: 21px 0;
+        }
+        .go {
+          width: 100%;
+          justify-content: center;
+          font-size: 16px;
+        }
+        .open {
+          width: 100%;
+        }
+        .open p {
+          display: none;
+        }
+        .phone {
+          width: min(78%, 263px);
+        }
+        .step {
+          gap: 12px;
+        }
+        .scene {
+          padding: 36px 0 24px;
+        }
+        footer {
+          justify-content: center;
+        }
+        .step h2 {
+          font-size: 15px;
+        }
+        nav {
+          gap: 16px;
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../public/icon-192.png" width="42" height="42" alt="" />日屿 <small>Dayisle</small>
+      </div>
+      <nav aria-label="帮助">
+        <a href="https://github.com/SusanJay2004/dayisle/blob/main/docs/guide.md">使用指南</a
+        ><a href="https://github.com/SusanJay2004/dayisle">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="board">
+      <section class="steps">
+        <p class="intro">日屿 Dayisle · 安装指南</p>
+        <h1>把日屿放到 iPhone 上</h1>
+        <p class="sub">每天从一张清单开始。上海时间过零点，未完成的计划会自动顺延，截止日期保持不变。</p>
+        <div class="top">
+          <img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iODg4IiB3aWR0aD0iODg4IiB2aWV3Qm94PSIwIDAgNDEgNDEiIHJvbGU9ImltZyI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTAsMCBoNDF2NDFIMHoiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PC9wYXRoPjxwYXRoIGZpbGw9IiMxMDI0M2YiIGQ9Ik00IDRoN3YxSDR6TTEzIDRoMnYxSDEzek0xNiA0aDF2MUgxNnpNMTggNGgydjFIMTh6TTIxIDRoNHYxSDIxek0yNyA0aDJ2MUgyN3pNMzAsNCBoN3YxSDMwek00IDVoMXYxSDR6TTEwIDVoMXYxSDEwek0xMiA1aDF2MUgxMnpNMTQgNWg1djFIMTR6TTIxIDVoMnYxSDIxek0yNCA1aDF2MUgyNHpNMjYgNWgxdjFIMjZ6TTI4IDVoMXYxSDI4ek0zMCA1aDF2MUgzMHpNMzYsNSBoMXYxSDM2ek00IDZoMXYxSDR6TTYgNmgzdjFINnpNMTAgNmgxdjFIMTB6TTEzIDZoMnYxSDEzek0xNiA2aDV2MUgxNnpNMjQgNmgydjFIMjR6TTMwIDZoMXYxSDMwek0zMiA2aDN2MUgzMnpNMzYsNiBoMXYxSDM2ek00IDdoMXYxSDR6TTYgN2gzdjFINnpNMTAgN2gxdjFIMTB6TTEzIDdoMXYxSDEzek0xNSA3aDF2MUgxNXpNMTcgN2gxdjFIMTd6TTIwIDdoMXYxSDIwek0yMyA3aDJ2MUgyM3pNMjYgN2gxdjFIMjZ6TTI4IDdoMXYxSDI4ek0zMCA3aDF2MUgzMHpNMzIgN2gzdjFIMzJ6TTM2LDcgaDF2MUgzNnpNNCA4aDF2MUg0ek02IDhoM3YxSDZ6TTEwIDhoMXYxSDEwek0xMyA4aDF2MUgxM3pNMTUgOGgydjFIMTV6TTE4IDhoMXYxSDE4ek0yMSA4aDF2MUgyMXpNMjUgOGgxdjFIMjV6TTI4IDhoMXYxSDI4ek0zMCA4aDF2MUgzMHpNMzIgOGgzdjFIMzJ6TTM2LDggaDF2MUgzNnpNNCA5aDF2MUg0ek0xMCA5aDF2MUgxMHpNMTIgOWgydjFIMTJ6TTE1IDloNHYxSDE1ek0yMCA5aDJ2MUgyMHpNMjUgOWgydjFIMjV6TTMwIDloMXYxSDMwek0zNiw5IGgxdjFIMzZ6TTQgMTBoN3YxSDR6TTEyIDEwaDF2MUgxMnpNMTQgMTBoMXYxSDE0ek0xNiAxMGgxdjFIMTZ6TTE4IDEwaDF2MUgxOHpNMjAgMTBoMXYxSDIwek0yMiAxMGgxdjFIMjJ6TTI0IDEwaDF2MUgyNHpNMjYgMTBoMXYxSDI2ek0yOCAxMGgxdjFIMjh6TTMwLDEwIGg3djFIMzB6TTEyIDExaDF2MUgxMnpNMTQgMTFoMXYxSDE0ek0xNiAxMWgxdjFIMTZ6TTE5IDExaDJ2MUgxOXpNMjUgMTFoM3YxSDI1ek04IDEyaDR2MUg4ek0xMyAxMmgxdjFIMTN6TTE1IDEyaDZ2MUgxNXpNMjMgMTJoNHYxSDIzek0yOCAxMmgxdjFIMjh6TTMwIDEyaDJ2MUgzMHpNMzUgMTJoMXYxSDM1ek01IDEzaDF2MUg1ek03IDEzaDF2MUg3ek05IDEzaDF2MUg5ek0xMSAxM2gzdjFIMTF6TTE1IDEzaDN2MUgxNXpNMjEgMTNoMXYxSDIxek0yNCAxM2gydjFIMjR6TTI3IDEzaDJ2MUgyN3pNMzEgMTNoMXYxSDMxek0zMyAxM2gzdjFIMzN6TTUgMTRoMXYxSDV6TTkgMTRoM3YxSDl6TTEzIDE0aDJ2MUgxM3pNMTcgMTRoMXYxSDE3ek0xOSAxNGgxdjFIMTl6TTIxIDE0aDF2MUgyMXpNMjMgMTRoMXYxSDIzek0yNyAxNGgydjFIMjd6TTMwIDE0aDN2MUgzMHpNMzUgMTRoMXYxSDM1ek00IDE1aDJ2MUg0ek04IDE1aDJ2MUg4ek0xMSAxNWgxdjFIMTF6TTE0IDE1aDJ2MUgxNHpNMTcgMTVoMXYxSDE3ek0yMCAxNWgzdjFIMjB6TTI2IDE1aDJ2MUgyNnpNMjkgMTVoMXYxSDI5ek0zMiAxNWgxdjFIMzJ6TTUgMTZoMnYxSDV6TTggMTZoMXYxSDh6TTEwIDE2aDJ2MUgxMHpNMTQgMTZoM3YxSDE0ek0xOCAxNmgxdjFIMTh6TTIxIDE2aDF2MUgyMXpNMjMgMTZoMXYxSDIzek0yNiAxNmgzdjFIMjZ6TTMwIDE2aDF2MUgzMHpNMzMgMTZoMXYxSDMzek0zNiwxNiBoMXYxSDM2ek00IDE3aDF2MUg0ek04IDE3aDJ2MUg4ek0xMiAxN2g0djFIMTJ6TTE4IDE3aDJ2MUgxOHpNMjIgMTdoMXYxSDIyek0yNSAxN2gxdjFIMjV6TTI3IDE3aDF2MUgyN3pNMzEgMTdoMnYxSDMxek0zNCAxN2gydjFIMzR6TTQgMThoMnYxSDR6TTcgMThoMXYxSDd6TTEwIDE4aDF2MUgxMHpNMTMgMThoMXYxSDEzek0xNiAxOGgxdjFIMTZ6TTE5IDE4aDR2MUgxOXpNMjQgMThoMXYxSDI0ek0yNyAxOGgxdjFIMjd6TTMwIDE4aDJ2MUgzMHpNMzMgMThoMXYxSDMzek0zNSAxOGgxdjFIMzV6TTQgMTloMXYxSDR6TTcgMTloMnYxSDd6TTExIDE5aDF2MUgxMXpNMTUgMTloMnYxSDE1ek0xOSAxOWgxdjFIMTl6TTIxIDE5aDJ2MUgyMXpNMjQgMTloMnYxSDI0ek0yNyAxOWgzdjFIMjd6TTMzIDE5aDF2MUgzM3pNNSAyMGg4djFINXpNMTcgMjBoMXYxSDE3ek0xOSAyMGgxdjFIMTl6TTIxIDIwaDF2MUgyMXpNMjMgMjBoM3YxSDIzek0yNyAyMGgxdjFIMjd6TTMwIDIwaDF2MUgzMHpNMzIgMjBoMXYxSDMyek00IDIxaDJ2MUg0ek03IDIxaDF2MUg3ek05IDIxaDF2MUg5ek0xMSAyMWgxdjFIMTF6TTEzIDIxaDF2MUgxM3pNMTUgMjFoNXYxSDE1ek0yNSAyMWgxdjFIMjV6TTI3IDIxaDN2MUgyN3pNMzEgMjFoMXYxSDMxek00IDIyaDN2MUg0ek04IDIyaDF2MUg4ek0xMCAyMmgxdjFIMTB6TTEzIDIyaDF2MUgxM3pNMTUgMjJoM3YxSDE1ek0yMCAyMmgxdjFIMjB6TTIyIDIyaDN2MUgyMnpNMjcgMjJoMnYxSDI3ek0zMSAyMmgzdjFIMzF6TTM1IDIyaDF2MUgzNXpNNSAyM2g0djFINXpNMTggMjNoMXYxSDE4ek0yMCAyM2gzdjFIMjB6TTI1IDIzaDJ2MUgyNXpNMjkgMjNoMXYxSDI5ek03IDI0aDF2MUg3ek05IDI0aDd2MUg5ek0xNyAyNGg0djFIMTd6TTI0IDI0aDN2MUgyNHpNMjggMjRoM3YxSDI4ek0zMiAyNGgydjFIMzJ6TTM1LDI0IGgydjFIMzV6TTQgMjVoNnYxSDR6TTExIDI1aDJ2MUgxMXpNMTQgMjVoMnYxSDE0ek0xNyAyNWgydjFIMTd6TTIwIDI1aDF2MUgyMHpNMjIgMjVoMXYxSDIyek0yNCAyNWgxdjFIMjR6TTMwIDI1aDJ2MUgzMHpNMzQgMjVoMnYxSDM0ek02IDI2aDF2MUg2ek04IDI2aDR2MUg4ek0xMyAyNmgxdjFIMTN6TTE1IDI2aDJ2MUgxNXpNMTkgMjZoMnYxSDE5ek0yMyAyNmg0djFIMjN6TTMyIDI2aDF2MUgzMnpNMzUgMjZoMXYxSDM1ek02IDI3aDR2MUg2ek0xNSAyN2g1djFIMTV6TTIxIDI3aDF2MUgyMXpNMjQgMjdoMnYxSDI0ek0yOCAyN2gxdjFIMjh6TTMxIDI3aDF2MUgzMXpNMzYsMjcgaDF2MUgzNnpNNCAyOGgzdjFINHpNMTAgMjhoMXYxSDEwek0xMiAyOGgxdjFIMTJ6TTE0IDI4aDF2MUgxNHpNMjAgMjhoMXYxSDIwek0yMiAyOGgydjFIMjJ6TTI1IDI4aDl2MUgyNXpNMTIgMjloMnYxSDEyek0xNiAyOWgydjFIMTZ6TTIxIDI5aDR2MUgyMXpNMjYgMjloM3YxSDI2ek0zMiAyOWg0djFIMzJ6TTQgMzBoN3YxSDR6TTEyIDMwaDF2MUgxMnpNMjAgMzBoMXYxSDIwek0yMiAzMGgxdjFIMjJ6TTI0IDMwaDN2MUgyNHpNMjggMzBoMXYxSDI4ek0zMCAzMGgxdjFIMzB6TTMyIDMwaDJ2MUgzMnpNMzUgMzBoMXYxSDM1ek00IDMxaDF2MUg0ek0xMCAzMWgxdjFIMTB6TTEyIDMxaDV2MUgxMnpNMTggMzFoMXYxSDE4ek0yMSAzMWgxdjFIMjF6TTIzIDMxaDF2MUgyM3pNMjUgMzFoMXYxSDI1ek0yOCAzMWgxdjFIMjh6TTMyIDMxaDF2MUgzMnpNMzUsMzEgaDJ2MUgzNXpNNCAzMmgxdjFINHpNNiAzMmgzdjFINnpNMTAgMzJoMXYxSDEwek0xMiAzMmgxdjFIMTJ6TTE0IDMyaDJ2MUgxNHpNMTggMzJoMnYxSDE4ek0yMiAzMmgxdjFIMjJ6TTI4IDMyaDV2MUgyOHpNNCAzM2gxdjFINHpNNiAzM2gzdjFINnpNMTAgMzNoMXYxSDEwek0xNCAzM2gxdjFIMTR6TTE2IDMzaDF2MUgxNnpNMTkgMzNoMXYxSDE5ek0yMiAzM2g1djFIMjJ6TTMwIDMzaDR2MUgzMHpNMzYsMzMgaDF2MUgzNnpNNCAzNGgxdjFINHpNNiAzNGgzdjFINnpNMTAgMzRoMXYxSDEwek0xMyAzNGgxdjFIMTN6TTE5IDM0aDR2MUgxOXpNMjYgMzRoMXYxSDI2ek0yOSAzNGgydjFIMjl6TTMyIDM0aDF2MUgzMnpNMzQgMzRoMXYxSDM0ek00IDM1aDF2MUg0ek0xMCAzNWgxdjFIMTB6TTE1IDM1aDV2MUgxNXpNMjEgMzVoMXYxSDIxek0yNSAzNWgxdjFIMjV6TTI3IDM1aDJ2MUgyN3pNMzEgMzVoM3YxSDMxek00IDM2aDd2MUg0ek0xNCAzNmgxdjFIMTR6TTE2IDM2aDF2MUgxNnpNMjIgMzZoN3YxSDIyek0zMSAzNmgxdjFIMzF6TTM0IDM2aDF2MUgzNHpNMzYsMzYgaDF2MUgzNnoiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PC9wYXRoPjwvc3ZnPg==" alt="扫码打开日屿" width="155" />
+          <div class="open">
+            <p>用相机扫描二维码，打开 dayisle.netlify.app。</p>
+            <a class="go" href="https://dayisle.netlify.app/"
+              >打开日屿
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="step">
+          <i>1</i>
+          <div>
+            <h2>在 Safari 中打开</h2>
+            <small>无需注册。首次打开请保持联网，以便下载离线资源。</small>
+          </div>
+        </div>
+        <div class="step">
+          <i>2</i>
+          <div>
+            <h2>轻点「共享」→「添加到主屏幕」</h2>
+            <small>如果看到「作为网页 App 打开」，请保持开启，再点「添加」。</small>
+          </div>
+        </div>
+        <div class="step">
+          <i>3</i>
+          <div>
+            <h2>第一次从主屏幕联网打开</h2>
+            <small>点海鸥头像 →「同步与备份」。开启云同步并保管好私人同步码，换设备时选「已有同步码」。</small>
+          </div>
+        </div>
+        <div class="step">
+          <i>4</i>
+          <div>
+            <h2>在「截止提醒」允许通知</h2>
+            <small>后台提醒需要 iOS 16.4 或更高版本。授权后，点「发送测试通知」检查是否收到提醒。</small>
+          </div>
+        </div>
+      </section>
+      <figure class="scene">
+        <div class="phone">
+          <img id="screen" src="preview/light.png" width="393" height="852" alt="日屿手机界面，晴岛主题" />
+        </div>
+        <div class="switch" role="group" aria-label="切换主题预览">
+          <button data-theme="light" aria-pressed="true">晴岛</button>
+          <button data-theme="sunset" aria-pressed="false">晚霞</button>
+          <button data-theme="night" aria-pressed="false">星夜</button>
+        </div>
+        <figcaption>实际界面预览 · 示例任务</figcaption>
+      </figure>
+    </main>
+    <footer>
+      <span>日屿 · 上海时间 UTC+8 · 打开时自动更新</span>
+      <div>
+        <a href="preview/desktop.png">查看桌面版截图</a
+        ><a href="https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios">Apple 安装说明 ↗</a>
+      </div>
+    </footer>
+    <script>
+      const buttons = document.querySelectorAll("[data-theme]");
+      const screenImage = document.getElementById("screen");
+      for (const button of buttons)
+        button.addEventListener("click", () => {
+          const theme = button.dataset.theme;
+          document.documentElement.dataset.preview = theme;
+          screenImage.src = "preview/" + theme + ".png";
+          screenImage.alt = "日屿手机界面，" + button.textContent + "主题";
+          for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+        });
+    </script>
+  </body>
+</html>
