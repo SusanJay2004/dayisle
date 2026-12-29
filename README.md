@@ -2,7 +2,7 @@
   <a href="https://dayisle.netlify.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/moonlight.svg">
-      <img src="docs/showcase/daylight.svg" alt="日屿 Dayisle · 把一天的事，写在海风里。" width="100%">
+      <img src="docs/showcase/daylight.svg" alt="日屿 Dayisle · 把一天的事，写在海风里~" width="100%">
     </picture>
   </a>
 </p>
@@ -55,7 +55,7 @@
 
 <a href="https://dayisle.netlify.app/"><img align="right" src="docs/showcase/scan.svg" alt="扫码打开日屿，仅含应用网址" width="123"></a>
 
-**iPhone**　用 Safari 打开 [dayisle.netlify.app](https://dayisle.netlify.app/)，轻点「共享」→「添加到主屏幕」。如果看到「作为网页 App 打开」，保持开启。无需注册。
+**iPhone**　用 Safari 打开 [dayisle.netlify.app](https://dayisle.netlify.app/)，轻点「共享」→「添加到主屏幕」，如果看到「作为网页 App 打开」，保持开启，无需注册。
 
 **首次启动**　从主屏幕联网打开，等到设置里显示「离线可用」。此后每次打开或切回前台，日屿都会检查更新。编辑期间，日屿会等到你关闭编辑器再切换版本。
 
@@ -66,7 +66,7 @@
 > [!IMPORTANT]
 > 网址和安装二维码可以公开分享。**同步码相当于钥匙，持有者可以读写整个同步空间。** 请把它存进密码管理器，换设备时选「已有同步码」。请勿在 Issue 或截图中贴出同步码和备份内容。
 
-- **本机与备份**　默认保存在当前设备。浏览器和主屏幕 App 可能使用不同的存储空间。卸载或清理前先导出 JSON，备份含明文，需妥善保存。
+- **本机与备份**　默认保存在当前设备，浏览器和主屏幕 App 可能使用不同的存储空间。卸载或清理前先导出 JSON，备份含明文，需妥善保存。
 - **云端同步**　任务正文、随记和偏好在设备上加密后上传。为安排提醒，服务端仍会保存记录编号、提醒时间、设备订阅等信息。[了解数据如何保存](docs/development.md#数据与提醒)
 - **通知送达**　离线修改要等同步成功才会影响提醒。网络、系统专注模式和托管额度都可能影响送达，重要日期可另存到系统日历。
 
