@@ -2,7 +2,7 @@
   <a href="https://dayisle.netlify.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/moonlight.svg">
-      <img src="docs/showcase/daylight.svg" alt="日屿 Dayisle · 把一天的事，写在海风里~" width="100%">
+      <img src="docs/showcase/daylight.svg" alt="日屿 Dayisle · 把一天的事，写在海风里。" width="100%">
     </picture>
   </a>
 </p>
