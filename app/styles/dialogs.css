@@ -280,12 +280,32 @@ html:has(dialog[open]) {
 .smart-line button {
   color: var(--blue-text);
 }
+.smart-line svg {
+  flex-shrink: 0;
+}
+.smart-result,
+.smart-line > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.smart-result strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--blue-text);
+  font-weight: 600;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.smart-line.batch-mode {
+  margin: 0 0 8px;
+}
 .smart-line button {
   white-space: nowrap;
+  min-height: 42px;
   flex-shrink: 0;
   margin-left: auto;
 }
-.smart-line span {
+.smart-title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

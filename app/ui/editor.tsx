@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   AlarmClock,
   CalendarDays,
@@ -139,6 +139,20 @@ function ClockChip({
     </div>
   );
 }
+function scheduleSummary(t: Task, today: Day) {
+  function date(d: Day) {
+    const label = relative(d, today);
+    return label.includes("月") ? label : label + " " + monthDay(d);
+  }
+  return [
+    t.plan ? date(t.plan) + (t.time ? " " + t.time : "") : "收集箱",
+    t.repeat !== "none" && repeats[t.repeat],
+    t.due && (t.due === t.plan ? "当天" : date(t.due)) + (t.dueTime ? " " + t.dueTime : "") + " 截止",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 export function Editor({ panel }: { panel: EditorPanel }) {
   const { areas, today, day, view, selected, save, open, close, pop, trash, timer, go, create } = useApp();
   const { task: old, copy } = panel;
@@ -165,6 +179,7 @@ export function Editor({ panel }: { panel: EditorPanel }) {
     return { ...fresh, star: view === "stars", due: view === "due" ? today : null };
   });
   const [raw, setRaw] = useState(base.title);
+  const summaryId = useId();
   const [useSmart, setSmart] = useState(!old && !copy);
   const [patch, setPatch] = useState<Partial<Task>>({});
   const [step, setStep] = useState("");
@@ -173,10 +188,12 @@ export function Editor({ panel }: { panel: EditorPanel }) {
   const [busy, setBusy] = useState(false);
   const parsed = useMemo(
     () =>
-      useSmart ? parseLine(raw, base, areas, today) : { task: { ...base, title: raw.trim() }, matches: [] },
-    [raw, base, areas, today, useSmart],
+      useSmart
+        ? parseLine(raw, base, areas, today, patch)
+        : { task: { ...base, ...patch, title: raw.trim() }, matches: [] },
+    [raw, base, areas, today, useSmart, patch],
   );
-  const t = { ...parsed.task, ...patch };
+  const t = parsed.task;
   const update = (newValues: Partial<Task>) => {
     setPatch((p) => ({ ...p, ...newValues }));
     setError("");
@@ -343,6 +360,7 @@ export function Editor({ panel }: { panel: EditorPanel }) {
           autoComplete="off"
           className="title-input"
           aria-label="任务名称"
+          aria-describedby={old || copy ? undefined : summaryId}
           placeholder="想做什么？"
           value={raw}
           maxLength={300}
@@ -353,21 +371,27 @@ export function Editor({ panel }: { panel: EditorPanel }) {
           enterKeyHint="done"
         />
         {!old && !copy && (
-          <div className="smart-line">
+          <div className="smart-line" id={summaryId}>
             {useSmart ? <Sparkles size={15} /> : null}
             {parsed.matches.length ? (
               <>
-                <span>将保存为「{t.title}」</span>
+                <div className="smart-result">
+                  <span className="smart-title">将保存为「{t.title}」</span>
+                  <strong>{scheduleSummary(t, today)}</strong>
+                </div>
                 <button type="button" onClick={() => setSmart(false)}>
                   保留原文
                 </button>
               </>
             ) : useSmart ? (
-              <span>试试“明天 15:00 写周报 #实习 30分钟”</span>
+              <span>{raw.trim() ? scheduleSummary(t, today) : "时间写在开头，如「明天 15:00 写周报」"}</span>
             ) : (
-              <button type="button" onClick={() => setSmart(true)}>
-                开启智能识别
-              </button>
+              <>
+                <span>保留原文 · {scheduleSummary(t, today)}</span>
+                <button type="button" onClick={() => setSmart(true)}>
+                  开启智能识别
+                </button>
+              </>
             )}
           </div>
         )}
@@ -584,7 +608,11 @@ export function Batch({ panel }: { panel: Extract<Panel, { kind: "batch" }> }) {
   const [value, setValue] = useState("");
   const [area, setArea] = useState(panel.area ?? null);
   const [plan, setPlan] = useState<Day | null>(panel.plan);
-  const tasks = useMemo(() => parseBatch(value, plan, area, areas, today), [value, plan, area, areas, today]);
+  const [smart, setSmart] = useState(true);
+  const tasks = useMemo(
+    () => parseBatch(value, plan, area, areas, today, smart),
+    [value, plan, area, areas, today, smart],
+  );
   const invalid = tasks.length > 100 || tasks.some((t) => !taskSchema.safeParse(t).success);
   const [busy, setBusy] = useState(false);
   return (
@@ -606,7 +634,12 @@ export function Batch({ panel }: { panel: Extract<Panel, { kind: "batch" }> }) {
         </button>
       }
     >
-      <p className="hint">每行一项，支持中文日期、时刻、时长和 #领域。</p>
+      <div className="smart-line batch-mode">
+        <span>{smart ? "每行一项，计划时间写在行首" : "每行一项，沿用默认领域和日期"}</span>
+        <button type="button" onClick={() => setSmart(!smart)}>
+          {smart ? "全部保留原文" : "开启智能识别"}
+        </button>
+      </div>
       <textarea
         data-auto="true"
         className="text-field"
@@ -637,9 +670,9 @@ export function Batch({ panel }: { panel: Extract<Panel, { kind: "batch" }> }) {
                 <span className="grow">
                   {t.title}
                   <small>
-                    {t.plan ? relative(t.plan, today) : "收集箱"} {t.time}{" "}
-                    {t.estimate ? duration(t.estimate) : ""}{" "}
-                    {t.due ? " · " + relative(t.due, today) + "截止" : ""}
+                    {scheduleSummary(t, today)}
+                    {t.estimate ? " · " + duration(t.estimate) : ""}
+                    {t.star ? " · 重要" : ""}
                   </small>
                 </span>
               </div>
