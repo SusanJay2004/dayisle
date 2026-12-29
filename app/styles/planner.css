@@ -56,7 +56,7 @@
   fill: #ffcb54;
   stroke-width: 2.2;
 }
-[data-theme="dark"] .greet-icon {
+:is([data-theme="dark"], [data-theme="aurora-night"]) .greet-icon {
   color: #ffd794;
   fill: #ffc658;
 }
@@ -272,6 +272,10 @@
 }
 .group-name h3 {
   font-size: 1.02rem;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .group-name > svg {
   color: var(--subtle);
@@ -295,8 +299,8 @@
   height: 35px;
   width: 34px;
 }
-.edit-group {
-  opacity: 0;
+.group-head > .row {
+  flex-shrink: 0;
 }
 .add-to-area {
   border-radius: 10px;
@@ -865,8 +869,6 @@
     background: var(--soft);
     color: var(--blue-text);
   }
-  .group-head:hover .edit-group,
-  .edit-group:focus-visible,
   .task-row:hover .hover-action,
   .hover-action:focus-visible {
     opacity: 1;

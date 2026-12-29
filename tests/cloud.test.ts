@@ -160,6 +160,10 @@ test("Shanghai 23:59 fallback, per-task offsets, changed deadlines, defaults and
   assert.equal((await f.room()).jobs.length, 0);
   await f.update(initialAreas[0]);
   assert.equal((await f.room()).jobs.length, 1);
+  await f.update({ ...initialAreas[0], trashed: at });
+  assert.equal((await f.room()).jobs.length, 0);
+  await f.update({ ...initialAreas[0], trashed: null });
+  assert.equal((await f.room()).jobs.length, 1);
   for (const change of [{ trashed: at }, { done: at }, { due: null }, { remind: -1 }]) {
     await f.update({ ...task, ...change });
     assert.equal((await f.room()).jobs.length, 0);

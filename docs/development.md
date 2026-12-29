@@ -59,6 +59,7 @@ python -m pip install playwright==1.59.0
 python -m playwright install webkit chromium firefox
 python tests/browser.py webkit
 python tests/browser.py chromium
+python tests/area_appearance.py
 python tests/migration.py
 python tests/upgrade.py
 ```

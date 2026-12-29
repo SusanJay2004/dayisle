@@ -7,13 +7,17 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  FolderInput,
   Inbox,
+  Pencil,
   Plus,
   RotateCcw,
   Star,
   Trash2,
 } from "lucide-react";
-import { areaSchema, colors, icons, uid, type Area, type Item } from "../../lib/model";
+import { areaSchema, colors, icons, uid, type Area } from "../../lib/model";
+import { purgeArea, restoreArea, trashContents } from "../../lib/areas";
+import { AreaActions } from "./area-actions";
 import { monthDay, shDay } from "../../lib/dates";
 import {
   areaIcons,
@@ -28,7 +32,7 @@ import {
 } from "./common";
 
 export function EditArea({ area, created }: { area?: Area; created?: (area: Area) => void }) {
-  const { areas, allAreas, allTasks, save, pop, open, go, selected } = useApp();
+  const { areas, allAreas, allTasks, areaMap, save, pop, open, go, selected } = useApp();
   const [a, edit] = useState<Area>(
     () =>
       area || {
@@ -43,14 +47,21 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
   );
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<"move" | "remove" | null>(null);
+  const current = area && areaMap.get(area.id);
   const count = allTasks.filter((t) => t.area === a.id && !t.trashed).length;
   async function commit() {
+    if (busy || (area && !current)) return;
     const parsed = areaSchema.safeParse(a);
     if (!parsed.success) {
       setError("领域名称需要 1 到 24 个字");
       return;
     }
-    if (allAreas.some((x) => x.name === a.name.trim() && x.id !== a.id)) {
+    if (parsed.data.name === "其他" && area?.name !== "其他") {
+      setError("「其他」已用于未分类的任务，请换个名字。");
+      return;
+    }
+    if (allAreas.some((x) => x.name === parsed.data.name && x.id !== a.id)) {
       setError("已经有同名领域，请换一个名字或恢复已归档的领域。");
       return;
     }
@@ -68,6 +79,7 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
     setBusy(false);
   }
   function archive() {
+    const area = current;
     if (!area) return;
     open({
       kind: "confirm",
@@ -78,7 +90,9 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
       action: area.archived ? "恢复" : "归档",
       confirm: async () => {
         if (
-          await save([{ ...area, archived: !area.archived }], area.archived ? "已恢复领域" : "领域已归档")
+          await save([{ ...area, archived: !area.archived }], area.archived ? "已恢复领域" : "领域已归档", [
+            area,
+          ])
         ) {
           pop();
           if (selected?.id === area.id) go("today");
@@ -86,40 +100,20 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
       },
     });
   }
-  function remove() {
-    if (!area) return;
-    open({
-      kind: "confirm",
-      title: "删除「" + area.name + "」？",
-      body: "领域将被删除，其中的任务会移到「其他」。归档中的任务也会重新出现。",
-      action: "删除领域",
-      danger: true,
-      confirm: async () => {
-        const items: Item[] = [
-          { kind: "gone", id: area.id },
-          ...allTasks.filter((t) => t.area === area.id).map((t) => ({ ...t, area: null })),
-        ];
-        if (await save(items, "已删除领域，任务已保留")) {
-          pop();
-          if (selected?.id === area.id) go("today");
-        }
-      },
-    });
-  }
+  if (area && !current)
+    return (
+      <Sheet title="编辑领域">
+        <p role="alert">该领域已被删除，请关闭后重试。</p>
+      </Sheet>
+    );
+  if (area && mode) return <AreaActions source={area.id} mode={mode} back={() => setMode(null)} />;
+  const dirty = area && (a.name !== area.name || a.icon !== area.icon || a.color !== area.color);
   return (
     <Sheet
       title={area ? "编辑领域" : "新增领域"}
+      className="area-editor"
       footer={
         <>
-          {area && (
-            <div className="row">
-              <button type="button" className="btn text-btn" onClick={archive}>
-                {area.archived ? <ArchiveRestore size={17} /> : <Archive size={17} />}
-                {area.archived ? "恢复" : "归档"}
-              </button>
-              <IconButton label="删除领域" icon={Trash2} className="danger" onClick={remove} />
-            </div>
-          )}
           <button type="submit" form="area-form" className="btn primary" disabled={!a.name.trim() || busy}>
             <Check size={18} />
             {area ? "保存" : "新增领域"}
@@ -135,21 +129,56 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
           void commit();
         }}
       >
-        <div className="row area-name-field">
-          <AreaIcon area={a} size={24} />
-          <input
-            data-auto="true"
-            aria-label="领域名称"
-            className="text-field"
-            placeholder="例如：健康运动"
-            value={a.name}
-            maxLength={24}
-            onChange={(e) => {
-              edit({ ...a, name: e.target.value });
-              setError("");
-            }}
-          />
-        </div>
+        <section>
+          <label htmlFor="area-name" className="field-label">
+            领域名称
+          </label>
+          <div className="row area-name-field">
+            <AreaIcon area={a} size={24} />
+            <input
+              id="area-name"
+              data-auto={!area ? "true" : undefined}
+              aria-label="领域名称"
+              className="text-field"
+              placeholder="例如：健康运动"
+              value={a.name}
+              maxLength={24}
+              onChange={(e) => {
+                edit({ ...a, name: e.target.value });
+                setError("");
+              }}
+            />
+          </div>
+          {error && (
+            <p role="alert" className="danger area-safety">
+              {error}
+            </p>
+          )}
+        </section>
+        {current && (
+          <section>
+            <div className="area-tools">
+              <button type="button" onClick={archive} disabled={busy || dirty}>
+                {current.archived ? <ArchiveRestore size={18} /> : <Archive size={18} />}
+                {current.archived ? "恢复" : "归档"}
+              </button>
+              <button type="button" onClick={() => setMode("move")} disabled={!count || busy || dirty}>
+                <FolderInput size={18} />
+                移动任务
+              </button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => setMode("remove")}
+                disabled={busy || dirty}
+              >
+                <Trash2 size={18} />
+                删除领域
+              </button>
+            </div>
+            {dirty && <p className="hint area-safety">请先保存修改，再管理任务。</p>}
+          </section>
+        )}
         <section>
           <div className="field-label">颜色</div>
           <div className="color-picker">
@@ -187,11 +216,6 @@ export function EditArea({ area, created }: { area?: Area; created?: (area: Area
             })}
           </div>
         </section>
-        {error && (
-          <p role="alert" className="danger">
-            {error}
-          </p>
-        )}
       </form>
     </Sheet>
   );
@@ -205,9 +229,28 @@ export function Areas() {
     await save(next.map((v, rank) => ({ ...v, rank })));
   }
   const archived = allAreas.filter((a) => a.archived);
+  const counts = new Map<string, number>();
+  for (const task of allTasks)
+    if (!task.trashed && task.area) counts.set(task.area, (counts.get(task.area) || 0) + 1);
+  function editLabel(a: Area) {
+    return (
+      <>
+        <AreaIcon area={a} />
+        <span className="grow">
+          <span>{a.name}</span>
+          <small>{counts.get(a.id) || 0} 项任务</small>
+        </span>
+        <span className="area-edit-label">
+          <Pencil size={14} />
+          编辑
+        </span>
+      </>
+    );
+  }
   return (
     <Sheet
       title="管理领域"
+      className="area-manager"
       footer={
         <button type="button" className="btn primary" onClick={() => open({ kind: "area" })}>
           <Plus size={18} />
@@ -218,9 +261,13 @@ export function Areas() {
       <div className="menu-list">
         {areas.map((a, i) => (
           <div key={a.id} className="reorder-row">
-            <button className="row grow" onClick={() => open({ kind: "area", area: a })}>
-              <AreaIcon area={a} />
-              <span className="grow">{a.name}</span>
+            <button
+              type="button"
+              className="row grow"
+              aria-label={"编辑 " + a.name}
+              onClick={() => open({ kind: "area", area: a })}
+            >
+              {editLabel(a)}
             </button>
             <IconButton
               icon={ChevronUp}
@@ -243,13 +290,14 @@ export function Areas() {
           <div className="subheading">已归档</div>
           <div className="menu-list">
             {archived.map((a) => (
-              <button key={a.id} className="menu-row" onClick={() => open({ kind: "area", area: a })}>
-                <AreaIcon area={a} />
-                <span className="grow">
-                  {a.name}
-                  <small>{allTasks.filter((t) => !t.trashed && t.area === a.id).length} 项任务</small>
-                </span>
-                <ArchiveRestore size={18} />
+              <button
+                key={a.id}
+                type="button"
+                className="menu-row"
+                aria-label={"编辑 " + a.name}
+                onClick={() => open({ kind: "area", area: a })}
+              >
+                {editLabel(a)}
               </button>
             ))}
           </div>
@@ -297,12 +345,74 @@ export function MenuPanel() {
   );
 }
 export function Trash() {
-  const { allTasks, save, open, areaMap } = useApp();
-  const list = allTasks.filter((t) => t.trashed).sort((a, b) => b.trashed! - a.trashed!);
+  const app = useApp();
+  const { save, open, areaMap } = app;
+  const { groups, individual: list } = trashContents(app);
   return (
-    <Sheet title="回收站">
-      {!list.length ? (
-        <Empty title="回收站是空的" body="删除的任务会先放到这里。" />
+    <Sheet title="回收站" className="trash-sheet">
+      {groups.length > 0 && (
+        <>
+          <div className="subheading">已删除的领域</div>
+          {groups.map((group) => {
+            const { area, tasks } = group;
+            return (
+              <section className="trash-group" key={area.id}>
+                <div className="row">
+                  <AreaIcon area={area} />
+                  <span className="grow">
+                    <strong>{area.name}</strong>
+                    <small>
+                      {monthDay(shDay(area.trashed!))} 移入 · {tasks.length} 项任务
+                    </small>
+                  </span>
+                  <button
+                    type="button"
+                    className="btn small soft"
+                    aria-label={"恢复领域 " + area.name}
+                    onClick={() => save(restoreArea(app, group), "领域已恢复")}
+                  >
+                    {tasks.length ? "整组恢复" : "恢复"}
+                  </button>
+                  <IconButton
+                    label={"彻底删除领域 " + area.name}
+                    icon={Trash2}
+                    className="danger"
+                    onClick={() =>
+                      open({
+                        kind: "confirm",
+                        title: "彻底删除这个领域？",
+                        body:
+                          "「" +
+                          area.name +
+                          "」和其中 " +
+                          tasks.length +
+                          " 项任务将无法恢复。专注记录和随记会保留。",
+                        action: "彻底删除",
+                        danger: true,
+                        confirm: () => void save(purgeArea(group), "已彻底删除", undefined, false),
+                      })
+                    }
+                  />
+                </div>
+                {tasks.length > 0 && (
+                  <details>
+                    <summary>查看任务</summary>
+                    {tasks.map((t) => (
+                      <p key={t.id}>
+                        {t.title}
+                        {t.done && " · 已完成"}
+                      </p>
+                    ))}
+                  </details>
+                )}
+              </section>
+            );
+          })}
+          {list.length > 0 && <div className="subheading">单独删除的任务</div>}
+        </>
+      )}
+      {!list.length && !groups.length ? (
+        <Empty title="回收站是空的" body="删除的领域和任务会先放到这里。" />
       ) : (
         <div className="menu-list">
           {list.map((t) => (
@@ -315,7 +425,12 @@ export function Trash() {
               <IconButton
                 label={"恢复 " + t.title}
                 icon={RotateCcw}
-                onClick={() => save([{ ...t, trashed: null }], "已恢复任务")}
+                onClick={() =>
+                  save(
+                    [{ ...t, trashed: null, area: t.area && areaMap.has(t.area) ? t.area : null }],
+                    "已恢复任务",
+                  )
+                }
               />
               <IconButton
                 label={"彻底删除 " + t.title}

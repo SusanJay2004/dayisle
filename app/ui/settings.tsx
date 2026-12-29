@@ -12,7 +12,8 @@ import {
   Layers,
   ListFilter,
   LockKeyhole,
-  Monitor,
+  Eclipse,
+  Sparkles,
   MoonStar,
   PlusSquare,
   RefreshCw,
@@ -25,37 +26,81 @@ import {
   WifiOff,
 } from "lucide-react";
 import { shDay, shTime } from "../../lib/dates";
+import { daylight, daylightAt } from "../../lib/appearance";
 import { download } from "../../lib/calendar";
 import { settingsSchema, type Item } from "../../lib/model";
 import { readBackup, serializeBackup } from "../../lib/records";
 import { planner } from "../../lib/store";
 import { MenuRow, Segmented, Sheet, stateInfo, Switch, useApp } from "./common";
 
-const themes = [
-  ["system", "跟随系统", Monitor],
-  ["light", "晴岛", Sun],
-  ["sunset", "晚霞", Sunset],
-  ["dark", "星夜", MoonStar],
-] as const;
+const themeIcons = { light: Sun, sunset: Sunset, dark: MoonStar };
 export function AppearancePicker() {
-  const { options, configure } = useApp();
+  const { options, configure, now } = useApp();
+  const cycle = daylightAt(now);
+  const auto = options.theme === "auto";
+  const system = options.theme === "aurora";
   return (
-    <div className="theme-grid">
-      {themes.map(([id, title, Icon]) => (
+    <div className="appearance" role="group" aria-label="外观模式">
+      <div className="theme-modes">
         <button
-          key={id}
           type="button"
-          data-theme={id}
-          aria-pressed={options.theme === id}
-          onClick={() => configure({ theme: id })}
+          aria-label="北京时间自动切换"
+          aria-pressed={auto}
+          onClick={() => configure({ theme: "auto" })}
         >
-          <i />
+          <Eclipse size={19} />
           <span>
-            <Icon size={14} />
-            {title}
+            自动切换<small>北京时间{cycle ? " " + cycle.time : "不可用"}</small>
           </span>
+          {auto && <Check size={16} />}
         </button>
-      ))}
+        <button
+          type="button"
+          className="system-mode"
+          aria-label="跟随系统"
+          aria-pressed={system}
+          onClick={() => configure({ theme: "aurora" })}
+        >
+          <Sparkles size={19} />
+          <span>
+            跟随系统<small>极光海岸 · 深浅色</small>
+          </span>
+          {system && <Check size={16} />}
+        </button>
+      </div>
+      <div className="theme-grid">
+        {daylight.map(({ key, name, start }) => {
+          const Icon = themeIcons[key];
+          const active = options.theme === key || (auto && cycle?.current.key === key);
+          return (
+            <button
+              key={key}
+              type="button"
+              aria-label={name}
+              data-theme={key}
+              aria-pressed={options.theme === key}
+              data-current={active || undefined}
+              onClick={() => configure({ theme: key })}
+            >
+              <i>{active && <b>{auto ? "此刻" : "固定"}</b>}</i>
+              <span>
+                <Icon size={14} />
+                {name}
+              </span>
+              <small>{start}</small>
+            </button>
+          );
+        })}
+      </div>
+      <p className="theme-caption">
+        {auto
+          ? cycle
+            ? cycle.next.start + " 切换至" + cycle.next.name + "。点选任一风景可固定。"
+            : "暂时无法读取北京时间，已跟随系统外观。"
+          : system
+            ? "极光海岸随设备的浅色和深色模式切换。"
+            : "已固定当前风景。点「自动切换」恢复昼夜变化。"}
+      </p>
     </div>
   );
 }
@@ -465,7 +510,7 @@ export function Tips() {
           ],
           [
             "找回误删的内容",
-            "任务可以从回收站恢复。领域可在管理页归档和恢复。设备间同步有延迟，建议定期导出备份。",
+            "点领域旁的「…」可以改名、移动任务或归档。一起删除的领域和任务可从回收站整组恢复。",
           ],
         ].map(([title, body]) => (
           <div key={title}>

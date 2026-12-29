@@ -45,6 +45,8 @@ export const areaSchema = z.object({
   icon: z.enum(icons),
   rank: z.number().finite(),
   archived: z.boolean(),
+  // Absent in earlier backups. A matching task timestamp identifies one deletion.
+  trashed: ts.nullable().optional(),
 });
 export const taskSchema = z.object({
   kind: z.literal("task"),
@@ -264,9 +266,11 @@ export function completion(t: Task, all: Task[], now: number): Task[] {
   return changes;
 }
 export function selectItems(items: Item[]) {
-  const allAreas = items
+  const areaRecords = items
     .filter((i): i is Area => i.kind === "area")
     .sort((a, b) => a.rank - b.rank || a.id.localeCompare(b.id));
+  const deletedAreas = areaRecords.filter((a) => a.trashed).sort((a, b) => b.trashed! - a.trashed!);
+  const allAreas = areaRecords.filter((a) => !a.trashed);
   const areas = allAreas.filter((a) => !a.archived);
   const areaMap = new Map(allAreas.map((a) => [a.id, a]));
   const allTasks = items.filter((i): i is Task => i.kind === "task");
@@ -274,6 +278,6 @@ export function selectItems(items: Item[]) {
   const logs = items.filter((i): i is FocusLog => i.kind === "log").sort((a, b) => b.ended - a.ended);
   const journals = new Map(items.filter((i): i is Journal => i.kind === "journal").map((j) => [j.day, j]));
   const settings = items.find((i): i is Settings => i.kind === "settings") || defaults;
-  return { areas, allAreas, areaMap, tasks, allTasks, logs, journals, settings };
+  return { areas, allAreas, deletedAreas, areaMap, tasks, allTasks, logs, journals, settings };
 }
 export type Catalog = ReturnType<typeof selectItems>;

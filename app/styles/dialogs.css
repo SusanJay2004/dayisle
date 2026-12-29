@@ -505,7 +505,7 @@ html:has(dialog[open]) {
 }
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 .theme-grid button {
@@ -520,6 +520,23 @@ html:has(dialog[open]) {
   width: 100%;
   height: 52px;
   background: var(--sky) no-repeat 85% center/cover;
+  text-align: left;
+  padding: 5px;
+}
+.theme-grid i b {
+  color: white;
+  background: #112545bd;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 540;
+  font-style: normal;
+  padding: 2px 5px;
+}
+.theme-grid small {
+  margin: 0 0 7px;
+  font-size: 0.72rem;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
 }
 .theme-grid [data-theme="light"] i {
   --sky: url(/island.webp);
@@ -530,7 +547,7 @@ html:has(dialog[open]) {
 .theme-grid [data-theme="dark"] i {
   --sky: url(/night.webp);
 }
-.theme-grid button[aria-pressed="true"] {
+.theme-grid button[data-current] {
   border-color: var(--blue);
   box-shadow: 0 0 0 1px var(--blue);
   color: var(--blue-text);
@@ -541,7 +558,63 @@ html:has(dialog[open]) {
   align-items: center;
   gap: 4px;
   justify-content: center;
-  min-height: 36px;
+  min-height: 27px;
+  padding-top: 4px;
+}
+.appearance {
+  display: grid;
+  gap: 10px;
+}
+.theme-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.theme-modes button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 9px;
+  border-radius: 13px;
+  border: 1px solid var(--line-2);
+  padding: 11px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--copy);
+}
+.theme-modes button span {
+  flex: 1;
+}
+.theme-modes button small {
+  display: block;
+  margin-top: 3px;
+  color: var(--gray);
+  font-weight: 400;
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+}
+.theme-modes button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+  color: var(--blue-text);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.theme-modes .system-mode {
+  background: linear-gradient(123deg, #37ebbd26, #56acff15 48%, #a079ff26), var(--surface);
+}
+.theme-modes .system-mode[aria-pressed="true"] {
+  color: white;
+  background:
+    url(/aurora.svg) center / cover,
+    linear-gradient(105deg, #113946, #282360);
+  border-color: var(--blue);
+}
+.system-mode[aria-pressed="true"] small {
+  color: #e5fffa;
+}
+.theme-caption {
+  color: var(--gray);
+  font-size: 0.8rem;
 }
 .settings .menu-list + .menu-list {
   border-top: 1px solid var(--line-2);

@@ -24,7 +24,7 @@ export function timing(data: Item): z.infer<typeof timingSchema> {
     const time = shInstant(data.due, data.dueTime || "23:59");
     if (time >= 0) return { type: "due", time, lead: data.remind ?? null, area: data.area };
   }
-  if (data.kind === "area" && data.archived) return { type: "archived" };
+  if (data.kind === "area" && (data.archived || data.trashed)) return { type: "archived" };
   if (data.kind === "settings") return { type: "default", lead: data.defaultLead ?? DEFAULT_LEAD };
   return null;
 }

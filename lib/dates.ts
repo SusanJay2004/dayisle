@@ -3,19 +3,35 @@
 export type Day = string;
 export const DAY = 86_400_000;
 export const zone = "Asia/Shanghai";
-const clock = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: zone,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
+function makeClock() {
+  try {
+    return new Intl.DateTimeFormat("sv-SE", {
+      timeZone: zone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+  } catch {
+    return null;
+  }
+}
+const clock = makeClock();
+export function beijingClock(t: number) {
+  try {
+    const value = clock?.format(t);
+    if (value && /^\d{4}-\d\d-\d\d (?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return value;
+  } catch {}
+  return null;
+}
+// If the browser lacks IANA time-zone data, planning still uses UTC+8.
+const civilTime = (t: number) => beijingClock(t) ?? new Date(t + 8 * 3600000).toISOString().slice(0, 16);
 export const shortWeek = ["日", "一", "二", "三", "四", "五", "六"];
 export const pad = (n: number) => String(n).padStart(2, "0");
-export const shDay = (t = Date.now()) => clock.format(t).slice(0, 10);
-export const shTime = (t = Date.now()) => clock.format(t).slice(-5);
+export const shDay = (t = Date.now()) => civilTime(t).slice(0, 10);
+export const shTime = (t = Date.now()) => civilTime(t).slice(-5);
 export const shInstant = (day: Day, time = "00:00") => Date.parse(day + "T" + time + ":00+08:00");
 export const atMidnight = (day: Day) => Date.parse(day + "T00:00:00Z");
 export const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);

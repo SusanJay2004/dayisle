@@ -1,0 +1,187 @@
+.area-manager small,
+.area-action-sheet small,
+.trash-group small {
+  display: block;
+  color: var(--gray);
+  font-size: 0.81rem;
+  margin-top: 3px;
+  line-height: 1.55;
+}
+.area-manager .reorder-row {
+  gap: 0;
+  padding-inline: 6px 0;
+}
+.area-manager .reorder-row > .grow {
+  gap: 9px;
+  min-height: 60px;
+}
+.area-manager .icon-btn {
+  width: 40px;
+  height: 44px;
+}
+.area-edit-label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 7px;
+  flex-shrink: 0;
+  font-size: 0.83rem;
+  font-weight: 550;
+  color: var(--blue-text);
+}
+.area-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.area-tools button {
+  min-height: 63px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 13px;
+  color: var(--copy);
+  font-size: 0.85rem;
+  font-weight: 560;
+  background: var(--soft);
+}
+.area-tools button:nth-child(2) {
+  background: var(--blue-pale);
+  color: var(--blue-text);
+}
+.area-tools button.danger {
+  background: var(--red-bg);
+}
+.area-tools button:disabled {
+  opacity: 0.45;
+}
+.area-safety {
+  margin-top: 11px;
+  font-size: 0.82rem;
+}
+.area-summary,
+.area-delete-options button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--soft);
+  font-size: 0.95rem;
+}
+.area-summary .area-icon {
+  width: 42px;
+  height: 42px;
+}
+.area-delete-options {
+  display: grid;
+  gap: 10px;
+}
+.area-delete-options button {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--gray);
+}
+.area-delete-options strong {
+  color: var(--ink);
+}
+.area-delete-options button[aria-pressed="true"] {
+  color: var(--blue-text);
+  background: var(--blue-pale);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.area-delete-options button:nth-child(2)[aria-pressed="true"] {
+  background: var(--red-bg);
+  color: var(--negative);
+  box-shadow: inset 0 0 0 1.5px var(--negative);
+}
+.area-targets .chip {
+  min-height: 42px;
+  height: auto;
+  max-width: 100%;
+  padding-block: 6px;
+  text-align: left;
+  white-space: normal;
+}
+.area-targets .add-destination {
+  background: transparent;
+  border: 1px dashed var(--line-2);
+  color: var(--blue-text);
+}
+.area-select-head h3 {
+  font-size: 0.88rem;
+}
+.area-select-head button {
+  min-height: 40px;
+  font-size: 0.84rem;
+  padding: 0 3px;
+  color: var(--blue-text);
+}
+.area-task-list {
+  padding: 0 13px;
+  background: var(--soft);
+  border-radius: 14px;
+  max-height: min(33dvh, 260px);
+  overflow: auto;
+}
+.area-task-list label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.92rem;
+  min-height: 46px;
+  padding: 9px 0;
+}
+.area-task-list label + label {
+  border-top: 1px solid var(--line);
+}
+.area-task-list input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.area-merge {
+  font-size: 0.94rem;
+  gap: 15px;
+}
+.area-action-sheet .sheet-foot .btn:last-child {
+  flex: 1;
+  padding-inline: 8px;
+  white-space: normal;
+}
+.trash-sheet .subheading:first-child {
+  margin-top: 0;
+}
+.trash-group {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+.trash-group .icon-btn {
+  margin-inline: -3px -7px;
+}
+.trash-group .btn {
+  padding-inline: 10px;
+  min-height: 40px;
+}
+.trash-group details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  font-size: 0.84rem;
+  color: var(--copy);
+}
+.trash-group summary {
+  padding: 10px 0 4px;
+  cursor: pointer;
+  color: var(--blue-text);
+}
+.trash-group details p {
+  margin-top: 6px;
+}

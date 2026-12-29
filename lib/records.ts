@@ -45,6 +45,19 @@ export function localChange(
   device: string,
   now = Date.now(),
 ): Local {
+  // A confirmation dialog can outlive a restore on a second device. Never
+  // purge a live item or a newer deletion under that stale confirmation.
+  if (
+    after.kind === "gone" &&
+    (before?.kind === "area" || before?.kind === "task") &&
+    before.trashed &&
+    (current?.data.kind !== before.kind || current.data.trashed !== before.trashed)
+  )
+    throw new Error("staleTrash");
+  // Restoring an old backup or undoing the first deletion must explicitly
+  // clear the timestamp, even when the original record predates area trash.
+  if (after.kind === "area" && after.trashed === undefined && before?.kind === "area" && before.trashed)
+    after = { ...after, trashed: null };
   const last = Math.max(0, ...Object.values(current?.clocks || {}).map((v) => Number(v.slice(0, 16))));
   const stamp = device === "seed" ? zero : String(Math.max(last + 1, now)).padStart(16, "0") + ":" + device;
   const update = current && current.data.kind === after.kind;

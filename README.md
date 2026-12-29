@@ -21,7 +21,7 @@
 ![同一个周五，晴岛主题下安排一天，晚霞中专注挑选照片，星夜里回看本周完成的 25 项任务。界面使用示例数据。](docs/showcase/day.png)
 
 <p align="center">
-  <a href="docs/preview/light.png">晴岛</a>　·　<a href="docs/preview/sunset.png">晚霞</a>　·　<a href="docs/preview/night.png">星夜</a>　 / 　<a href="docs/preview/desktop.png">查看桌面版</a>
+  <a href="docs/preview/light.png">晴岛</a>　·　<a href="docs/preview/sunset.png">晚霞</a>　·　<a href="docs/preview/night.png">星夜</a>　·　<a href="docs/guide.md#外观与时间">极光海岸</a>　 / 　<a href="docs/preview/desktop.png">查看桌面版</a>
 </p>
 
 ## 周四动笔，周五交稿

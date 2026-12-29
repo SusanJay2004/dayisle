@@ -6,6 +6,8 @@ import { completion, selectItems, type Task } from "../lib/model";
 import { planner, usePlanner } from "../lib/store";
 import { usePush } from "../lib/push-client";
 import { reverseChange } from "../lib/records";
+import { appearance } from "../lib/appearance";
+import { useAppearance } from "./ui/appearance";
 import {
   AppContext,
   IconButton,
@@ -138,7 +140,7 @@ function useNow() {
   return now;
 }
 const defaultOptions: Options = {
-  theme: "system",
+  theme: "auto",
   hideDone: false,
   mode: "area",
   compact: false,
@@ -164,7 +166,9 @@ function Application() {
     const id = ++counter.current;
     panels((s) => [...s, { panel, id }]);
   };
-  const [options, write] = useLocal<Options>("options", defaultOptions);
+  const [savedOptions, write] = useLocal<Options>("options", defaultOptions);
+  const options = { ...defaultOptions, ...savedOptions, theme: appearance(savedOptions?.theme) };
+  useAppearance(options.theme, now);
   const configure = (opts: Partial<Options>) => write({ ...options, ...opts });
   const pwa = usePwa(!!stack.length || writing || state === "storage");
   const push = usePush(connected, pwa.state === "available");
@@ -199,7 +203,9 @@ function Application() {
       toast(
         err instanceof Error && err.message === "removed"
           ? "这条记录已在其他设备删除"
-          : "保存失败，请检查设备可用空间",
+          : err instanceof Error && err.message === "staleTrash"
+            ? "回收站内容已变化，已取消彻底删除"
+            : "保存失败，请检查设备可用空间",
       );
       return false;
     }
@@ -277,20 +283,6 @@ function Application() {
     if (query.has("new")) create();
     if (query.has("new") || query.has("view")) history.replaceState(null, "", "/");
   }, []);
-  useEffect(() => {
-    const root = document.documentElement;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => {
-      const dark = options.theme === "system" ? media.matches : options.theme === "dark";
-      root.dataset.theme = dark ? "dark" : options.theme === "sunset" ? "sunset" : "light";
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", dark ? "#101722" : options.theme === "sunset" ? "#fbf6f4" : "#f5f8fc");
-    };
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [options.theme]);
   useEffect(() => {
     const hotkey = (e: KeyboardEvent) => {
       if (e.isComposing || stack.length || e.defaultPrevented || e.altKey || e.repeat) return;

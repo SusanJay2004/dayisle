@@ -60,7 +60,8 @@
   --sky-copy: #673c4b;
   --scene-fade: #ffe8df;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+:root[data-theme="aurora-night"] {
   color-scheme: dark;
   --bg: #101722;
   --surface: #182231;
@@ -134,7 +135,7 @@
 [data-color="done"] {
   --accent: #b3c1d1;
 }
-[data-theme="dark"] [data-color] {
+:is([data-theme="dark"], [data-theme="aurora-night"]) [data-color] {
   --accent-bg: color-mix(in srgb, var(--accent) 17%, var(--surface));
   --accent-text: color-mix(in srgb, var(--accent) 65%, white);
 }
@@ -263,6 +264,11 @@ a {
 }
 button:active:not(:disabled) {
   transform: scale(0.975);
+}
+:root[data-palette-change] *,
+:root[data-palette-change] *::before,
+:root[data-palette-change] *::after {
+  transition: none !important;
 }
 button:focus-visible,
 a:focus-visible,

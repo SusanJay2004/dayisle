@@ -43,6 +43,7 @@ import type { SyncState } from "../../lib/store";
 import type { Change } from "../../lib/records";
 import type { TimerApi } from "./timer";
 import type { PushInfo } from "../../lib/push-client";
+import type { Appearance } from "../../lib/appearance";
 
 export const areaIcons: Record<Area["icon"], LucideIcon> = {
   work: BriefcaseBusiness,
@@ -131,7 +132,6 @@ export type Panel =
         | "look";
     }
   | { kind: "confirm"; title: string; body: string; action: string; danger?: boolean; confirm: () => void };
-export type Appearance = "system" | "light" | "dark" | "sunset";
 export type Options = {
   theme: Appearance;
   hideDone: boolean;

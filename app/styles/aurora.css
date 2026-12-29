@@ -1,0 +1,90 @@
+/* The shoreline stays still. Only the translucent northern lights move. */
+:root[data-theme="aurora-day"] {
+  --bg: #f1f8f8;
+  --surface: #ffffff;
+  --raised: #fbffff;
+  --soft: #ecf5f5;
+  --line: #dcebec;
+  --line-2: #c9dfe2;
+  --ink: #152f3d;
+  --copy: #304e5a;
+  --gray: #506874;
+  --subtle: #596f7d;
+  --blue: #007976;
+  --blue-strong: #006866;
+  --blue-pale: #dbf6f1;
+  --blue-text: #006b69;
+  --sky-bg: #b4ede7;
+  --sky-ink: #102c43;
+  --sky-copy: #23465a;
+  --scene-fade: #c9f6ef;
+  --sea-tint: linear-gradient(117deg, #7be3d6 0%, #51e4ec 41%, #b298ff 70%, #497cca 100%);
+  --sea-light: linear-gradient(158deg, #b6f2e5ad, #5ffad74d 41%, #8286e95e 72%, #1567904a);
+  --aurora-blend: normal;
+}
+:root[data-theme="aurora-night"] {
+  --bg: #0b1222;
+  --surface: #131d32;
+  --raised: #192640;
+  --soft: #1d2a43;
+  --line: #23334e;
+  --line-2: #344662;
+  --ink: #eff8ff;
+  --copy: #d2e4f3;
+  --gray: #a5bcd0;
+  --blue: #5365cc;
+  --blue-strong: #3d53be;
+  --blue-pale: #1b3c4d;
+  --blue-text: #6fe8ce;
+  --sky-bg: #101c38;
+  --sky-copy: #dcf9ff;
+  --scene-fade: #0a1735;
+  --sea-tint: linear-gradient(120deg, #133054, #046b6a 53%, #5751a6 85%, #433b7c);
+  --sea-light: radial-gradient(ellipse at 59% 64%, #43e8c235, #14344c18 36%, #4a26935c 90%);
+  --aurora-blend: screen;
+}
+:root[data-theme^="aurora-"] .landscape {
+  background-image: var(--sea-light), var(--sea-tint), var(--sky);
+  background-blend-mode: normal, color, normal;
+  overflow: hidden;
+}
+:root[data-theme^="aurora-"] .hero > .landscape::after,
+:root[data-theme^="aurora-"] .focus-sky::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -2% -3%;
+  background: url(/aurora.svg) center / 100% 100% no-repeat;
+  mix-blend-mode: var(--aurora-blend);
+  opacity: 0.93;
+  pointer-events: none;
+  animation: coast-lights 15s ease-in-out alternate infinite;
+}
+:root[data-theme^="aurora-"] .hero-copy {
+  position: relative;
+  z-index: 1;
+}
+:root[data-theme^="aurora-"] :is(.btn.primary, .mobile-nav .mobile-add span) {
+  background: linear-gradient(112deg, #087b82, #4365ba 75%, #6950c7);
+}
+:root[data-theme^="aurora-"] .theme-modes .system-mode[aria-pressed="true"] {
+  background-image:
+    linear-gradient(100deg, #092d40c9, #17174779), url(/aurora.svg), linear-gradient(125deg, #136168, #312a6a);
+  background-size: cover;
+}
+@keyframes coast-lights {
+  from {
+    opacity: 0.72;
+    transform: translate3d(-1%, 0, 0) scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(1.8%, 1.5%, 0) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme^="aurora-"] .hero > .landscape::after,
+  :root[data-theme^="aurora-"] .focus-sky::before {
+    animation: none;
+  }
+}

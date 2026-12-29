@@ -256,8 +256,19 @@
   .hero > .landscape {
     height: clamp(160px, 26vw, 205px);
   }
-  .edit-group {
+  .group-head .edit-group {
+    width: 42px;
+    height: 44px;
+  }
+  .group-head {
+    gap: 4px;
+  }
+  .group-head .empty-add span {
     display: none;
+  }
+  .group-head .empty-add {
+    padding-inline: 0;
+    width: 42px;
   }
   .empty-add {
     color: var(--blue-text);
@@ -741,8 +752,17 @@
   .theme-grid span {
     font-size: 0.76rem;
   }
-  .theme-grid button:first-child svg {
-    display: none;
+  .theme-modes button {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .theme-modes button small {
+    font-size: 0.68rem;
+  }
+  .theme-modes button > svg:last-child {
+    position: absolute;
+    right: 7px;
+    top: 8px;
   }
   .color-picker,
   .icon-picker {
